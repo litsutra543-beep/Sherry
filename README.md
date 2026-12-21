@@ -1,5 +1,7 @@
 # OmniFactory
 
+Note: Sherry is the repo codename, OmniFactory is the project name.
+
 > A 20-agent automation system for small businesses and solo builders in India.
 
 OmniFactory is the product and system name for the open-source project being
