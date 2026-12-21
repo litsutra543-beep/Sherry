@@ -1,4 +1,6 @@
 # OmniFactory Documentation
 
-This directory will contain architecture, API, deployment, security, and
-contributor documentation for the v1.0 system.
+This directory contains project documentation for OmniFactory:
+
+- [Project Purpose and Use-Cases](./project-purpose.md)
+- [Claude Ultra Development Role](./claude-ultra.md)

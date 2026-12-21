@@ -27,6 +27,19 @@ can validate.
 | 19 | **Project Manager** | Converts plans into owned tasks, dependencies, and status reporting. | Plan, people, availability, deadlines, blockers | Sprint board, RACI, dependency map, risks, status update |
 | 20 | **Training & Enablement** | Turns knowledge into onboarding and reusable team training. | Audience, skill gap, product, available time, tools | Learning path, exercises, SOP, checklist, assessment |
 
+## OmniFactory Lead-Finding Workflow
+
+The Delhi local-business lead workflow is intended to use several agents:
+
+| Stage | Agent | Input | Output |
+|---|---|---|---|
+| 1. Search | Web Researcher | Business category, Delhi locality, public source rules | Candidate businesses with public source links |
+| 2. Qualify | Data Analyst | Candidate records, website status, relevance criteria | Lead score, duplicate checks, missing fields |
+| 3. Position | Growth & SEO Strategist | Business details, website result, local search context | Opportunity summary and SEO recommendations |
+| 4. Contact | Sales Strategist | Qualified lead, owner or brand voice, offer constraints | Personalised, honest outreach draft |
+| 5. Review | QA Engineer | Draft lead data and outreach copy | Factual flags, formatting issues, approval checklist |
+| 6. Report | Project Manager | Qualified leads and run status | Daily report, blockers, and next run actions |
+
 ## Shared Agent Contract
 
 Every agent should return:

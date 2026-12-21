@@ -2,6 +2,10 @@
 
 > A 20-agent automation system for small businesses and solo builders in India.
 
+OmniFactory is the product and system name for the open-source project being
+built in this repository, while **Sherry** is the repository and application
+codename.
+
 **Status:** Under Active Development - v1.0 Building
 
 OmniFactory turns one business goal into a coordinated plan, build, research,
@@ -18,6 +22,53 @@ Hindi.
 - **Structured outputs** that can become tasks, documents, or implementation plans
 - **Small-business first** with practical workflows for low-cost, fast execution
 - **Open-source foundation** for extensibility and community contributions
+
+## Why OmniFactory
+
+Most AI tools are powerful single-agent chatbots: they can answer, draft, or
+generate code, but a real business workflow also needs planning, execution,
+research, follow-up, reporting, and quality review.
+
+OmniFactory coordinates 20 specialised agents on one dashboard. It starts with
+a goal, assigns work to appropriate agents, keeps outputs reviewable, and builds
+repeatable workflows. The system is designed around a low-cost,
+0-cost-tools-first approach rather than requiring every business owner to buy
+multiple subscriptions.
+
+The target users are small business owners, freelancers, and solo builders in
+India who cannot easily afford roughly $20/month per tool or a full specialist
+team. Hindi, English, and Hinglish prompts and reports are treated as first-
+class workflows.
+
+## Current Reach and Testing
+
+OmniFactory is in the early builder and testing phase. It does not have public
+download or production usage numbers yet.
+
+Active development is being validated through real use-cases, including:
+
+- Finding leads for Delhi local businesses such as gyms, dentists, salons, and
+  AC repair companies
+- Identifying businesses with no, slow, or outdated websites
+- Generating practical outreach drafts and local SEO plans
+- Producing daily reports and recurring operational summaries
+- Running a lead scan every six hours during testing
+- Testing agent prompts, failures, and hand-offs under constrained budgets
+
+These are development use-cases, not published traction claims.
+
+## Example Automated Workflow
+
+```text
+Local business category -> Lead research -> Website check -> Qualification
+-> Growth plan -> Pitch draft -> QA -> Daily report
+```
+
+For a Delhi lead-search workflow, the Research agent discovers candidates and
+checks website quality. The Data Analyst can add structured scoring, Growth &
+SEO creates a local search and outreach plan, Sales prepares a pitch, QA
+reviews factual and formatting risks, and the Project Manager produces a concise
+daily report.
 
 ## The 20 Agents
 
@@ -65,7 +116,8 @@ Strategist, QA Engineer, and CFO.
 
 - **Frontend:** React + Tailwind CSS
 - **Backend / Edge:** Cloudflare Workers
-- **AI APIs:** Gemini + Claude
+- **AI APIs:** Claude for core reasoning and building; Gemini and other free or
+  low-cost tools for supporting tasks
 - **Automation:** Open-source agent SDK and GitHub Actions
 - **License:** MIT
 
