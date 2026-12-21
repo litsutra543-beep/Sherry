@@ -1,0 +1,72 @@
+name: OpenHands Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task for the OpenHands coding agent
+        required: true
+        type: string
+      model:
+        description: LiteLLM model name for your provider
+        required: true
+        default: anthropic/claude-sonnet-4-5-20250929
+        type: string
+      base_url:
+        description: Optional custom LLM API endpoint
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: openhands-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-agent:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install OpenHands SDK and tools
+        run: uv pip install --system openhands-sdk openhands-tools
+
+      - name: Run OpenHands task
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ inputs.model }}
+          LLM_BASE_URL: ${{ inputs.base_url }}
+          OPENHANDS_TASK: ${{ inputs.task }}
+        run: |
+          if [ -z "$LLM_API_KEY" ]; then
+            echo "::error::Add the LLM_API_KEY secret in repository settings."
+            exit 1
+          fi
+          python scripts/run_openhands.py
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: openhands/task-${{ github.run_id }}
+          delete-branch: true
+          title: "OpenHands task (run #${{ github.run_number }})"
+          body: "Automated changes from the OpenHands Agent workflow. Review the workflow run before merging."
+          commit-message: "Run OpenHands task"

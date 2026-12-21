@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.python-version
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+
+# Build and local state
+dist/
+build/
+coverage/
+.next/
+.turbo/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test and tooling artifacts
+.pytest_cache/
+.ruff_cache/
+*.coverage
